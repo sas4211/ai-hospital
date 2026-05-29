@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# agents & scratch
+.agents/
+.claude/
+scratch/
+skills-lock.json
+
+# large media files
+public/*.mp4
+

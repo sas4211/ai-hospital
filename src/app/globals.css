@@ -1,26 +1,316 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Montserrat:wght@100..900&display=swap');
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Obsidian & Imperial Gold Palette */
+  --primary: #D4AF37; /* Metallic Imperial Gold */
+  --primary-rgb: 212, 175, 55;
+  --secondary: #E6C665; /* Soft Champagne Gold */
+  --accent: #AA7C11; /* Burnished Antique Bronze */
+  --background: #060503; /* Pure Obsidian Black with warm gold undertone */
+  --foreground: #F5F4F0; /* Soft Warm Platinum White */
+  
+  --card-bg: rgba(18, 16, 12, 0.75); /* Dark gold-tinted obsidian glass */
+  --card-border: rgba(212, 175, 55, 0.15); /* Soft gold hairline border */
+  --card-border-hover: rgba(212, 175, 55, 0.35); /* Interactive bright gold border */
+  
+  --radiant-gradient: linear-gradient(135deg, #FFE89C 0%, #D4AF37 50%, #8A6623 100%);
+  --dark-gold-glow: radial-gradient(circle at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+  
+  --font-inter: 'Inter', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.4);
 }
 
 body {
-  background: var(--background);
+  font-family: var(--font-inter);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  /* Ambient background glows for ultimate cinematic depth */
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(170, 124, 17, 0.04) 0%, transparent 45%);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-montserrat);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+/* Cinematic Gold Text */
+.radiant-text {
+  background: var(--radiant-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+  
+  h1 {
+    font-size: 2.5rem !important;
+    line-height: 1.2 !important;
+  }
+  
+  h2 {
+    font-size: 2rem !important;
+  }
+}
+
+/* Obsidian Glass Cards with Gold Lighting */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 
+    0 10px 40px -10px rgba(0, 0, 0, 0.7),
+    0 0 30px 0 rgba(212, 175, 55, 0.03);
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: 
+    0 20px 50px -15px rgba(0, 0, 0, 0.8),
+    0 0 40px 0 rgba(212, 175, 55, 0.06);
+}
+
+/* Premium Buttons */
+.btn-radiant {
+  background: var(--radiant-gradient);
+  color: #060503 !important; /* Gold contrasting with obsidian black */
+  border: none;
+  padding: 0.9rem 2.2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-montserrat);
+  box-shadow: 0 4px 20px -5px rgba(212, 175, 55, 0.4);
+  text-decoration: none;
+  font-size: 0.95rem;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.btn-radiant:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 15px 30px -10px rgba(212, 175, 55, 0.6),
+    0 0 15px 0 rgba(212, 175, 55, 0.3);
+  opacity: 0.95;
+}
+
+.btn-radiant:active {
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: rgba(18, 16, 12, 0.4);
+  color: #FFE89C;
+  border: 1px solid var(--card-border);
+  padding: 0.9rem 2.2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-montserrat);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.btn-outline:hover {
+  background: rgba(212, 175, 55, 0.05);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 0 20px -5px rgba(212, 175, 55, 0.2);
+}
+
+/* Auth Pages Container Styling */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+  background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.08), transparent),
+              radial-gradient(circle at bottom left, rgba(170, 124, 17, 0.08), transparent);
+}
+
+/* Clerk Overrides (Premium Dark Gold Look) */
+.cl-rootBox {
+  width: 100%;
+  max-width: 420px;
+}
+
+.cl-card {
+  background: var(--card-bg) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid var(--card-border) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.8) !important;
+}
+
+.cl-headerTitle {
+  color: #FFFFFF !important;
+  font-family: var(--font-montserrat) !important;
+  font-weight: 700 !important;
+}
+
+.cl-headerSubtitle {
+  color: #A39E93 !important;
+}
+
+.cl-socialButtonsBlockButton {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  border-color: var(--card-border) !important;
+  color: #FFFFFF !important;
+  transition: all 0.3s ease !important;
+}
+
+.cl-socialButtonsBlockButton:hover {
+  background-color: rgba(212, 175, 55, 0.08) !important;
+  border-color: var(--primary) !important;
+}
+
+.cl-formLabel {
+  color: #FFE89C !important;
+}
+
+.cl-formInput {
+  background-color: rgba(6, 5, 3, 0.6) !important;
+  border: 1px solid var(--card-border) !important;
+  color: #FFFFFF !important;
+  border-radius: 12px !important;
+}
+
+.cl-formInput:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.2) !important;
+}
+
+.cl-formButtonPrimary {
+  background: var(--radiant-gradient) !important;
+  color: #060503 !important;
+  font-weight: 700 !important;
+}
+
+.cl-footerActionText {
+  color: #A39E93 !important;
+}
+
+.cl-footerActionLink {
+  color: var(--primary) !important;
+  font-weight: 600 !important;
+}
+
+/* Cinematic Effects Utilities */
+.lens-flare {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 232, 156, 0.15) 0%, rgba(214, 175, 55, 0.02) 40%, transparent 70%);
+  width: 600px;
+  height: 600px;
+  mix-blend-mode: screen;
+  z-index: 1;
+}
+
+.vintage-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.95);
+  z-index: 3;
+}
+
+/* Ken Burns slow panning cinematic effect */
+@keyframes kenburns {
+  0% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.08) translate(-1%, -1%); }
+  100% { transform: scale(1) translate(0, 0); }
+}
+
+.ken-burns {
+  animation: kenburns 30s ease-in-out infinite;
+}
+
+/* Soft cinematic ambient light pulse */
+@keyframes ambientpulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.45; }
+}
+
+.ambient-light {
+  animation: ambientpulse 8s ease-in-out infinite;
+}
+
+/* Simple text input style reset for standard forms */
+input[type="text"].btn-outline,
+input[type="email"].btn-outline,
+select.btn-outline,
+textarea.btn-outline {
+  text-align: left;
+  border-radius: 14px;
+  background: rgba(6, 5, 3, 0.4);
+  padding: 0.9rem 1.25rem;
+  color: #FFFFFF;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+input[type="text"].btn-outline:focus,
+input[type="email"].btn-outline:focus,
+select.btn-outline:focus,
+textarea.btn-outline:focus {
+  border-color: var(--primary);
+  background: rgba(18, 16, 12, 0.8);
+  outline: none;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
 }

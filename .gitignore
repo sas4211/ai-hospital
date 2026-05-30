@@ -49,3 +49,5 @@ skills-lock.json
 # large media files
 public/*.mp4
 
+
+.vercel
